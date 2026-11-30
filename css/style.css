@@ -1,0 +1,599 @@
+/* 1. Base (version mobile) */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Nunito Sans", system-ui, "Segoe UI", Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #1d2a22;
+    background-color: #eef2ec;
+}
+
+h1, h2, .logo {
+    margin: 0 0 1rem;
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #1f3d2e;
+}
+
+h1 {
+    font-size: clamp(2.125rem, 1.708rem + 2.083vw, 3.375rem);
+}
+
+h2 {
+    font-size: clamp(1.75rem, 1.583rem + 0.833vw, 2.25rem);
+}
+
+p {
+    margin: 0 0 1rem;
+}
+
+a {
+    color: #2f5d46;
+}
+
+a:hover {
+    color: #1f3d2e;
+}
+
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+    outline: 3px solid #e0a82e;
+    outline-offset: 2px;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.625rem;
+}
+
+address {
+    font-style: normal;
+}
+
+.conteneur {
+    width: 100%;
+    max-width: 70rem;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.conteneur--etroit {
+    max-width: 45rem;
+}
+
+.lien-evitement {
+    position: absolute;
+    top: 0;
+    left: -9999px;
+    z-index: 10;
+    padding: 0.75rem 1rem;
+    background-color: #e0a82e;
+    color: #1f3d2e;
+    font-weight: 700;
+}
+
+.lien-evitement:focus {
+    left: 0;
+}
+
+/* 2. En-tête et menu */
+
+.entete {
+    background-color: #ffffff;
+    border-bottom: 1px solid #cfd9cf;
+}
+
+.entete__barre {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+.logo {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.menu a {
+    display: block;
+    padding: 0.5rem;
+    border: 1px solid #cfd9cf;
+    border-radius: 0.5rem;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+    color: #1f3d2e;
+}
+
+.menu a[aria-current="page"] {
+    background-color: #dfe9e0;
+}
+
+/* 3. Boutons */
+
+.bouton {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.bouton--principal {
+    background-color: #e0a82e;
+    color: #1f3d2e;
+}
+
+.bouton--principal:hover {
+    background-color: #f0c766;
+    color: #1f3d2e;
+}
+
+.bouton--secondaire {
+    border-color: #dfe9e0;
+    color: #ffffff;
+}
+
+.bouton--secondaire:hover {
+    background-color: #2f5d46;
+    color: #ffffff;
+}
+
+.bouton--vert {
+    background-color: #2f5d46;
+    color: #ffffff;
+}
+
+.bouton--vert:hover {
+    background-color: #1f3d2e;
+    color: #ffffff;
+}
+
+.boutons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* 4. Présentation */
+
+.hero {
+    display: grid;
+    background-color: #1f3d2e;
+    color: #dfe9e0;
+}
+
+.hero__texte {
+    padding: 2.5rem 1rem;
+}
+
+.hero__surtitre {
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+    color: #f0c766;
+}
+
+.hero h1 {
+    color: #ffffff;
+}
+
+.hero__intro {
+    margin-bottom: 1.5rem;
+}
+
+.hero__image {
+    width: 100%;
+    height: 15rem;
+    object-fit: cover;
+    border-radius: 0;
+}
+
+/* 5. Sections */
+
+.histoire,
+.carte,
+.galerie,
+.reservation {
+    padding: 2.5rem 0;
+}
+
+.histoire {
+    background-color: #eef2ec;
+}
+
+.carte {
+    background-color: #ffffff;
+}
+
+.galerie {
+    background-color: #eef2ec;
+}
+
+.reservation {
+    background-color: #ffffff;
+}
+
+.histoire__contenu {
+    display: grid;
+    gap: 2rem;
+}
+
+.horaires {
+    padding: 1.5rem;
+    background-color: #ffffff;
+    border: 1px solid #cfd9cf;
+    border-radius: 1rem;
+}
+
+.horaires h2 {
+    font-size: 1.5rem;
+}
+
+.liste-horaires {
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+.liste-horaires li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.4rem 0;
+}
+
+.liste-horaires span:last-child {
+    font-weight: 700;
+}
+
+.liste-horaires li:not(:last-child) {
+    border-bottom: 1px solid #cfd9cf;
+}
+
+/* 6. Tableau de la carte */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+caption {
+    padding-bottom: 0.75rem;
+    text-align: left;
+    font-size: 0.9rem;
+    color: #4d5f53;
+}
+
+th, td {
+    padding: 0.75rem;
+    border: 1px solid #cfd9cf;
+    text-align: left;
+}
+
+thead th {
+    background-color: #dfe9e0;
+}
+
+th:last-child,
+td:last-child {
+    text-align: right;
+}
+
+.col-categorie {
+    display: none;
+}
+
+/* 7. Galerie */
+
+.galerie__grille {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.galerie__grille img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+/* 8. Formulaire */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.champ {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.champs-ligne {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+label {
+    font-weight: 700;
+}
+
+input,
+select,
+textarea {
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #7d9283;
+    border-radius: 0.5rem;
+    background-color: #ffffff;
+    font-family: inherit;
+    font-size: 1rem;
+    color: inherit;
+}
+
+/* 9. Pied de page */
+
+.pied {
+    padding-top: 2.5rem;
+    background-color: #1f3d2e;
+    color: #b9c8bb;
+}
+
+.pied h2 {
+    font-size: 1.25rem;
+    color: #f0c766;
+}
+
+.pied a {
+    color: #f0c766;
+}
+
+.pied a:hover {
+    color: #ffffff;
+}
+
+.pied__haut {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 2rem 3rem;
+    padding-bottom: 2rem;
+}
+
+.pied__nom {
+    margin-bottom: 0.25rem;
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.pied__image {
+    width: 100%;
+}
+
+.pied .liste-horaires li:not(:last-child) {
+    border-color: #35604a;
+}
+
+.pied__bas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding: 1rem 0;
+    border-top: 1px solid #35604a;
+}
+
+.pied__bas p {
+    margin: 0;
+}
+
+.pied__liens {
+    display: flex;
+    gap: 1.5rem;
+}
+
+/* 10. Page de texte (mentions légales) */
+
+.page-texte {
+    padding: 2.5rem 0;
+}
+
+.page-texte h2 {
+    margin-top: 2rem;
+    font-size: 1.5rem;
+}
+
+/* 10bis. Touches personnelles */
+
+.hero {
+    overflow: hidden;
+    border-radius: 0 0 2rem 2rem;
+}
+
+.histoire h2::after,
+.carte h2::after,
+.galerie h2::after,
+.reservation h2::after {
+    content: "";
+    display: block;
+    width: 3rem;
+    height: 4px;
+    margin-top: 0.5rem;
+    background-color: #e0a82e;
+    border-radius: 999px;
+}
+
+.horaires h2::after {
+    content: none;
+}
+
+.horaires {
+    border-left: 6px solid #e0a82e;
+    box-shadow: 0 4px 12px rgba(31, 61, 46, 0.08);
+}
+
+th, td {
+    border-left: none;
+    border-right: none;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f6f9f5;
+}
+
+.galerie__grille img {
+    border-radius: 1rem;
+    box-shadow: 0 4px 12px rgba(31, 61, 46, 0.12);
+}
+
+.pied {
+    border-top: 4px solid #e0a82e;
+}
+
+.bouton {
+    transition: transform 0.2s;
+}
+
+.bouton:hover {
+    transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bouton {
+        transition: none;
+    }
+
+    .bouton:hover {
+        transform: none;
+    }
+}
+
+/* 11. Écrans moyens : 40em et plus */
+
+@media (min-width: 40em) {
+
+    .boutons {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .champs-ligne {
+        flex-direction: row;
+    }
+
+    .champs-ligne .champ {
+        flex: 1;
+    }
+
+    form .bouton {
+        align-self: flex-start;
+    }
+}
+
+/* 12. Grands écrans : 48em et plus */
+
+@media (min-width: 48em) {
+
+    img {
+        border-radius: 0.75rem;
+    }
+
+    .conteneur {
+        padding: 0 2rem;
+    }
+
+    .entete__barre {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        height: 5rem;
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+
+    .menu {
+        display: flex;
+        gap: 0.25rem;
+    }
+
+    .menu a {
+        padding: 0.5rem 0.75rem;
+        border: none;
+        border-bottom: 3px solid transparent;
+        border-radius: 0;
+    }
+
+    .menu a[aria-current="page"] {
+        background-color: transparent;
+        border-bottom-color: #e0a82e;
+    }
+
+    .hero {
+        grid-template-columns: 7fr 6fr;
+    }
+
+    .hero__texte {
+        padding: 5.5rem 4rem;
+    }
+
+    .hero__image {
+        height: 100%;
+        min-height: 27.5rem;
+        border-radius: 0;
+    }
+
+    .histoire,
+    .carte,
+    .galerie,
+    .reservation,
+    .page-texte {
+        padding: 5rem 0;
+    }
+
+    .histoire__contenu {
+        grid-template-columns: 3fr 2fr;
+        gap: 3.5rem;
+    }
+
+    .col-categorie {
+        display: table-cell;
+    }
+
+    .galerie__grille {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+    }
+}
