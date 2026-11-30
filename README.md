@@ -20,3 +20,4 @@ Le site comprend une page d'accueil et une page de mentions légales.
 ## Auteur
 
 Sami Torkhani
+Projet réalisé dans le cadre du Bachelor Cybersécurité à l'IPSSI.
